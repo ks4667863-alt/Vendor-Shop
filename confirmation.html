@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - PLATINUM CARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #111c2e;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1e3a5f;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        .logo span { color: #ffffff; }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .nav-links a:hover { color: #60a5fa; }
+
+        .confirmation-container {
+            max-width: 650px;
+            margin: 60px auto;
+            background: #111c2e;
+            padding: 50px 40px;
+            border-radius: 28px;
+            border: 1px solid #1e3a5f;
+            text-align: center;
+        }
+
+        .confirmation-container .icon-big {
+            font-size: 5rem;
+            color: #22c55e;
+            margin-bottom: 16px;
+        }
+
+        .confirmation-container h2 {
+            color: #60a5fa;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .confirmation-container .sub {
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+
+        .order-details {
+            background: #0b1525;
+            padding: 20px 24px;
+            border-radius: 16px;
+            text-align: left;
+            margin: 16px 0;
+            border: 1px solid #1e3a5f;
+        }
+
+        .order-details .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #1e3a5f;
+        }
+        .order-details .row:last-child {
+            border-bottom: none;
+        }
+        .order-details .row .label {
+            color: #94a3b8;
+        }
+        .order-details .row .value {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        .order-details .row .value.highlight {
+            color: #60a5fa;
+        }
+
+        .delivery-info {
+            background: #0b1525;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border: 1px solid #1e3a5f;
+        }
+        .delivery-info .time {
+            color: #22c55e;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .btn-home {
+            background: #60a5fa;
+            color: #0b1120;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 16px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-home:hover {
+            background: #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: #111c2e;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #1e3a5f;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+        .footer strong { color: #60a5fa; }
+
+        @media (max-width: 700px) {
+            .confirmation-container { padding: 30px 20px; margin: 20px 12px; }
+            .header { flex-direction: column; padding: 12px 20px; }
+            .nav-links { justify-content: center; }
+            .order-details .row { flex-direction: column; gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">PLATINUM <span>CARDS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Order</a>
+            <a href="payment.html">Payment</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </header>
+
+    <div class="confirmation-container">
+        <div class="icon-big">
+            <i class="fas fa-check-circle"></i>
+        </div>
+
+        <h2>✅ Order Confirmed!</h2>
+        <p class="sub">Thank you for your purchase. Your order has been received.</p>
+
+        <div class="order-details" id="orderDetails">
+            <div class="row">
+                <span class="label">📦 Product</span>
+                <span class="value" id="confProduct">DIGITAL Visa Prepaid 1 Card</span>
+            </div>
+            <div class="row">
+                <span class="label">💰 Amount</span>
+                <span class="value highlight" id="confAmount">$120</span>
+            </div>
+            <div class="row">
+                <span class="label">💳 Payment Method</span>
+                <span class="value" id="confMethod">Bitcoin (BTC)</span>
+            </div>
+            <div class="row">
+                <span class="label">📧 Email</span>
+                <span class="value" id="confEmail">user@email.com</span>
+            </div>
+            <div class="row">
+                <span class="label">📬 Payment Address</span>
+                <span class="value" style="font-size:0.8rem; word-break:break-all;" id="confAddress">1EAs5LQvtTt7YEDYN996oAX7SjrBUR221g</span>
+            </div>
+            <div class="row">
+                <span class="label">📅 Order Date</span>
+                <span class="value" id="confDate">7/15/2026</span>
+            </div>
+            <div class="row">
+                <span class="label">🆔 Order ID</span>
+                <span class="value" style="color:#60a5fa; font-family:monospace;" id="confOrderId">#PC-2026-001</span>
+            </div>
+        </div>
+
+        <div class="delivery-info">
+            <span><i class="fas fa-clock"></i> Estimated Delivery</span>
+            <span class="time"><i class="fas fa-envelope"></i> Within 60 minutes</span>
+        </div>
+
+        <p style="color: #94a3b8; font-size: 0.9rem; margin: 12px 0;">
+            <i class="fas fa-info-circle"></i>
+            You will receive your card details via email within 60 minutes.
+            <br>Check your spam folder if you don't see it.
+        </p>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+            <a href="index.html" class="btn-home">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="https://wa.me/923243846469" target="_blank" class="btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> WhatsApp Support
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <strong>PLATINUM CARDS</strong> · Premium Digital Cards · BTC / USDT Accepted
+        <br>
+        <span style="opacity:0.6;">© 2026 Platinum Cards. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        const product = localStorage.getItem('cartProduct') || 'DIGITAL Visa Prepaid 1 Card';
+        const price = localStorage.getItem('cartPrice') || '120';
+        const email = localStorage.getItem('orderEmail') || 'user@email.com';
+        const method = localStorage.getItem('paymentMethod') || 'Bitcoin (BTC)';
+        const address = localStorage.getItem('paymentAddress') || '1EAs5LQvtTt7YEDYN996oAX7SjrBUR221g';
+
+        const orderId = '#PC-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+
+        document.getElementById('confProduct').textContent = product;
+        document.getElementById('confAmount').textContent = '$' + price;
+        document.getElementById('confMethod').textContent = method;
+        document.getElementById('confEmail').textContent = email;
+        document.getElementById('confAddress').textContent = address;
+        document.getElementById('confOrderId').textContent = orderId;
+
+        const now = new Date();
+        document.getElementById('confDate').textContent = (now.getMonth() + 1) + '/' + now.getDate() + '/' + now.getFullYear();
+    </script>
+
+</body>
+</html>

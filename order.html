@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - PLATINUM CARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #111c2e;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1e3a5f;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        .logo span { color: #ffffff; }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .nav-links a:hover { color: #60a5fa; }
+
+        .order-container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: #111c2e;
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid #1e3a5f;
+        }
+
+        .order-container h2 {
+            color: #60a5fa;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-container .sub {
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+
+        .product-detail {
+            background: #0b1525;
+            padding: 20px 24px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #1e3a5f;
+        }
+
+        .product-detail .icon {
+            font-size: 2.5rem;
+            color: #60a5fa;
+        }
+
+        .product-detail .info .name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .product-detail .info .vendor {
+            color: #60a5fa;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-detail .info .balance {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #1e3a5f;
+            background: #0b1525;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .price-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b1525;
+            padding: 14px 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+            border: 1px solid #1e3a5f;
+        }
+
+        .price-display .label {
+            color: #94a3b8;
+        }
+
+        .price-display .amount {
+            color: #60a5fa;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cashback {
+            background: #0b1525;
+            padding: 14px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border: 1px solid #1e3a5f;
+        }
+
+        .cashback .code {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            color: #60a5fa;
+            font-weight: 700;
+        }
+
+        .available-time {
+            background: #0b1525;
+            padding: 14px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 1px solid #1e3a5f;
+        }
+
+        .available-time .time {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            color: #22c55e;
+            font-weight: 700;
+        }
+
+        .btn-place-order {
+            background: #60a5fa;
+            color: #0b1120;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-place-order:hover {
+            background: #3b82f6;
+            transform: scale(1.02);
+        }
+
+        .footer {
+            background: #111c2e;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #1e3a5f;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+        .footer strong { color: #60a5fa; }
+
+        @media (max-width: 700px) {
+            .order-container { padding: 20px; margin: 20px 12px; }
+            .header { flex-direction: column; padding: 12px 20px; }
+            .nav-links { justify-content: center; }
+            .product-detail { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">PLATINUM <span>CARDS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Order</a>
+            <a href="payment.html">Payment</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </header>
+
+    <div class="order-container">
+        <h2><i class="fas fa-shopping-bag"></i> Checkout</h2>
+        <p class="sub">Complete your order details below</p>
+
+        <div class="product-detail" id="productDisplay">
+            <div class="icon"><i class="fab fa-cc-visa" id="productIcon"></i></div>
+            <div class="info">
+                <div class="name" id="productName">DIGITAL Visa Prepaid 1 Card</div>
+                <div class="vendor"><i class="fas fa-crown"></i> PLATINUM CARDS</div>
+                <div class="balance" id="productBalance">Total Balance - $3000</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" placeholder="your@email.com" id="emailInput">
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-comment"></i> Comment (Optional)</label>
+            <textarea placeholder="Any special instructions..." id="commentInput"></textarea>
+        </div>
+
+        <div class="price-display">
+            <span class="label">💰 Price</span>
+            <span class="amount" id="priceDisplay">$120</span>
+        </div>
+
+        <div class="cashback">
+            <span><i class="fas fa-wallet"></i> Your Cashback Balance</span>
+            <span class="code">$0.00</span>
+        </div>
+
+        <div class="available-time">
+            <span><i class="fas fa-clock"></i> Available Time</span>
+            <span class="time" id="timerDisplay">2 3 4 0 3 0</span>
+        </div>
+
+        <button class="btn-place-order" onclick="placeOrder()">
+            <i class="fas fa-lock"></i> Place Order - Proceed to Payment
+        </button>
+    </div>
+
+    <footer class="footer">
+        <strong>PLATINUM CARDS</strong> · Premium Digital Cards · BTC / USDT Accepted
+        <br>
+        <span style="opacity:0.6;">© 2026 Platinum Cards.</span>
+    </footer>
+
+    <script>
+        // ===== Load Cart Data =====
+        const product = localStorage.getItem('cartProduct') || 'DIGITAL Visa Prepaid 1 Card';
+        const price = localStorage.getItem('cartPrice') || '120';
+        const type = localStorage.getItem('cartType') || 'VISA';
+
+        document.getElementById('productName').textContent = product;
+
+        const iconEl = document.getElementById('productIcon');
+        if (type === 'MasterCard') {
+            iconEl.className = 'fab fa-cc-mastercard';
+        } else {
+            iconEl.className = 'fab fa-cc-visa';
+        }
+
+        document.getElementById('priceDisplay').textContent = '$' + price;
+
+        let balance = '$3000';
+        if (product.includes('1 Card')) balance = '$3000';
+        else if (product.includes('3 Cards')) balance = '$9000';
+        else if (product.includes('5 Cards')) balance = '$15000';
+        else if (product.includes('10 Cards')) balance = '$30000';
+
+        document.getElementById('productBalance').textContent = 'Total Balance - ' + balance;
+
+        // ===== Timer =====
+        function updateTimer() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            const digits = h.split('').join(' ') + ' ' + m.split('').join(' ') + ' ' + s.split('').join(' ');
+            document.getElementById('timerDisplay').textContent = digits;
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // ===== Place Order - No Alert, Direct Redirect =====
+        function placeOrder() {
+            const email

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - PLATINUM CARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #111c2e;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1e3a5f;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        .logo span { color: #ffffff; }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .nav-links a:hover { color: #60a5fa; }
+
+        /* ===== LOGIN FORM ===== */
+        .login-container {
+            max-width: 420px;
+            margin: 80px auto;
+            background: #111c2e;
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid #1e3a5f;
+        }
+
+        .login-container h2 {
+            color: #60a5fa;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-container .sub {
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .login-container .form-group {
+            margin-bottom: 18px;
+        }
+
+        .login-container .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+        }
+
+        .login-container .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #1e3a5f;
+            background: #0b1525;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .login-container .form-group input:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+        }
+
+        .login-btn {
+            background: #60a5fa;
+            color: #0b1120;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover {
+            background: #3b82f6;
+            transform: scale(1.02);
+        }
+
+        .login-error {
+            background: #dc2626;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-top: 12px;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* ===== ADMIN DASHBOARD ===== */
+        .admin-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #111c2e;
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid #1e3a5f;
+            display: none;
+        }
+
+        .admin-container.show {
+            display: block;
+        }
+
+        .admin-container h2 {
+            color: #60a5fa;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-container .sub {
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #0b1525;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #1e3a5f;
+        }
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        .stat-card .label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #0b1525;
+            border-radius: 16px;
+            border: 1px solid #1e3a5f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: #1a2d4a;
+            color: #60a5fa;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #1e3a5f;
+            color: #cbd5e1;
+        }
+
+        tr:hover td {
+            background: #1a2d4a;
+        }
+
+        .status-paid {
+            background: #22c55e;
+            color: #0b1120;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #f59e0b;
+            color: #0b1120;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        .empty-msg i {
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+
+        .footer {
+            background: #111c2e;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #1e3a5f;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+        .footer strong { color: #60a5fa; }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+            transform: scale(1.05);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .admin-container { padding: 20px; margin: 20px 12px; }
+            .header { flex-direction: column; padding: 12px 20px; }
+            .nav-links { justify-content: center; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .login-container { margin: 30px 16px; padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="logo">PLATINUM <span>CARDS</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Order</a>
+            <a href="payment.html">Payment</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </header>
+
+    <!-- ===== LOGIN FORM ===== -->
+    <div class="login-container" id="loginForm">
+        <h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+        <p class="sub">Enter your credentials to access admin panel</p>
+
+        <div class="form-group">
+            <label><i class="fas fa-user"></i> Username</label>
+            <input type="text" id="usernameInput" placeholder="Enter username">
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input type="password" id="passwordInput" placeholder="Enter password">
+        </div>
+
+        <button class="login-btn" onclick="login()"><i class="fas fa-sign-in-alt"></i> Login</button>
+
+        <div class="login-error" id="loginError">
+            <i class="fas fa-exclamation-circle"></i> Invalid username or password!
+        </div>
+    </div>
+
+    <!-- ===== ADMIN DASHBOARD ===== -->
+    <div class="admin-container" id="adminDashboard">
+        <div class="admin-header">
+            <div>
+                <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+                <p class="sub">Manage and view all orders</p>
+            </div>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number" id="totalOrders">0</div>
+                <div class="label">📦 Total Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalRevenue">$0</div>
+                <div class="label">💰 Total Revenue</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="pendingOrders">0</div>
+                <div class="label">⏳ Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="completedOrders">0</div>
+                <div class="label">✅ Completed</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product</th>
+                        <th>Email</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-msg">
+                                <i class="fas fa-inbox"></i>
+                                <p>No orders yet. Orders will appear here.</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <strong>PLATINUM CARDS</strong> · Admin Panel
+        <br>
+        <span style="opacity:0.6;">© 2026 Platinum Cards. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        // =============================================
+        // ===== ADMIN CREDENTIALS (Change here) =====
+        // =============================================
+        const ADMIN_USER = 'admin';        // <-- Change username
+        const ADMIN_PASS = 'admin@123';     // <-- Change password
+        // =============================================
+
+        // ===== Check Login Status =====
+        function checkLogin() {
+            const loggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+            if (loggedIn) {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminDashboard').classList.add('show');
+                loadOrders();
+            } else {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('adminDashboard').classList.remove('show');
+            }
+        }
+
+        // ===== Login =====
+        function login() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const password = document.getElementById('passwordInput').value.trim();
+
+            if (username === ADMIN_USER && password === ADMIN_PASS) {
+                localStorage.setItem('adminLoggedIn', 'true');
+                document.getElementById('loginError').classList.remove('show');
+                checkLogin();
+            } else {
+                document.getElementById('loginError').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('loginError').classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // ===== Logout =====
+        function logout() {
+            localStorage.removeItem('adminLoggedIn');
+            checkLogin();
+        }
+
+        // ===== Load Orders =====
+        function loadOrders() {
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+
+            if (orders.length === 0) {
+                orders = [{
+                    id: '#PC-2026-001',
+                    product: 'DIGITAL Visa Prepaid 1 Card',
+                    email: 'Sahoobrohi@gmail.com',
+                    amount: '$120',
+                    payment: 'Bitcoin (BTC)',
+                    status: 'Completed',
+                    date: new Date().toLocaleDateString()
+                }];
+                localStorage.setItem('orders', JSON.stringify(orders));
+            }
+
+            const tbody = document.getElementById('ordersTableBody');
+            const totalOrders = document.getElementById('totalOrders');
+            const totalRevenue = document.getElementById('totalRevenue');
+            const pendingOrders = document.getElementById('pendingOrders');
+            const completedOrders = document.getElementById('completedOrders');
+
+            let total = 0;
+            let pending = 0;
+            let completed = 0;
+            let revenue = 0;
+
+            let html = '';
+            orders.forEach(order => {
+                const amountNum = parseFloat(order.amount.replace('$', ''));
+                revenue += amountNum;
+
+                if (order.status === 'Completed' || order.status === 'completed') {
+                    completed++;
+                } else {
+                    pending++;
+                }
+
+                const statusClass = (order.status === 'Completed' || order.status === 'completed') ? 'status-paid' : 'status-pending';
+
+                html += `
+                    <tr>
+                        <td><strong>${order.id}</strong></td>
+                        <td>${order.product}</td>
+                        <td>${order.email}</td>
+                        <td>${order.amount}</td>
+                        <td>${order.payment}</td>
+                        <td><span class="${statusClass}">${order.status}</span></td>
+                        <td>${order.date}</td>
+                    </tr>
+                `;
+            });
+
+            total = orders.length;
+            totalOrders.textContent = total;
+            totalRevenue.textContent = '$' + revenue.toFixed(2);
+            pendingOrders.textContent = pending;
+            completedOrders.textContent = completed;
+
+            if (html === '') {
+                html = `
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-msg">
+                                <i class="fas fa-inbox"></i>
+                                <p>No orders yet. Orders will appear here.</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+
+            tbody.innerHTML = html;
+        }
+
+        // ===== Enter key press for login =====
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        document.getElementById('usernameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // ===== Auto login check =====
+        checkLogin();
+
+        // ===== Save Order function (to be called from order page) =====
+        function saveOrder(product, email, amount, payment) {
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const orderId = '#PC-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+            orders.push({
+                id: orderId,
+                product: product,
+                email: email,
+                amount: '$' + amount,
+                payment: payment || 'Bitcoin (BTC)',
+                status: 'Pending',
+                date: new Date().toLocaleDateString()
+            });
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+    </script>
+
+</body>
+</html>
